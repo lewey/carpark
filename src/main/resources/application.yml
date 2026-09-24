@@ -1,0 +1,20 @@
+parking:
+  capacity: 100
+  vehicleCharge:
+    1:
+      charge: 0.10
+    2:
+      charge: 0.20
+    3:
+      charge: 0.40
+
+
+#parking:
+#  capacity: 100
+#  vehicles:
+#    - type: 1
+#      charge: 0.10
+#    - type: 2
+#      charge: 0.20
+#    - type: 3
+#      charge: 0.40
