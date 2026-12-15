@@ -2,9 +2,12 @@ package com.carpark.config;
 
 import com.carpark.properties.CarParkingProperties;
 import com.carpark.repository.CarParkingAllocator;
+import com.carpark.repository.ParkingSpaceAllocator;
+import com.carpark.repository.VehiclesParkedRegister;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.time.Clock;
 import java.util.concurrent.ConcurrentHashMap;
 
 
@@ -12,10 +15,17 @@ import java.util.concurrent.ConcurrentHashMap;
 public class CarParkingConfig {
 
     @Bean
-    public CarParkingAllocator carParkingRepository(CarParkingProperties properties){
-        return new CarParkingAllocator(
-                properties.capacity(),
-                new ConcurrentHashMap<>(properties.capacity())
-        );
+    public VehiclesParkedRegister vehiclesParkedRegister(CarParkingProperties properties){
+        return new VehiclesParkedRegister(properties.capacity(), new ConcurrentHashMap<>(properties.capacity()));
+    }
+
+    @Bean
+    public ParkingSpaceAllocator parkingSpaceAllocator(CarParkingProperties properties){
+        return new ParkingSpaceAllocator(properties.capacity());
+    }
+
+    @Bean
+    public Clock clock() {
+        return Clock.systemDefaultZone();
     }
 }

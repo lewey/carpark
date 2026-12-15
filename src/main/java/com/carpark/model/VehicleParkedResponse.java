@@ -1,6 +1,6 @@
 package com.carpark.model;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
-public record VehicleParkedResponse(String vehicleReg, int spaceNumber, LocalDateTime timeIn) {
+public record VehicleParkedResponse(String vehicleReg, int spaceNumber, Instant timeIn) {
 }
